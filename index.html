@@ -14,13 +14,18 @@
     })();
   </script>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z4LJX7XPKT"></script>
+  <!-- Keep development traffic out of the existing analytics property. -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Z4LJX7XPKT');
+    if (['abhinkrishna.com', 'www.abhinkrishna.com'].includes(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments)}
+      gtag('js', new Date());
+      gtag('config', 'G-Z4LJX7XPKT');
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z4LJX7XPKT';
+      document.head.append(tag);
+    }
   </script>
 
   <!-- Primary SEO -->
@@ -174,11 +179,7 @@
   }
   </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Icons & app -->
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -189,7 +190,14 @@
   <link rel="manifest" href="site.webmanifest">
 
   <link rel="stylesheet" href="index.css">
-  <script src="assets/js/main.js" defer></script>
+  <noscript><style>
+    #brain,.controls,.filters,#theme,#menu,.trace{display:none}
+    @media(max-width:900px){header{position:relative}.bar{height:auto;flex-wrap:wrap;padding:12px 0}
+    nav{display:flex;position:static;flex-wrap:wrap;order:3;gap:12px;padding:0;border:none}nav a{font-size:.9rem}}
+  </style></noscript>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/geometry.js"></script>
+  <script defer src="assets/js/brain.js"></script>
 </head>
 <body>
 
@@ -231,139 +239,82 @@
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="backdrop" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"></div>
-
-  <!-- ============================== Navigation ============================== -->
-  <header class="nav" id="top">
-    <div class="container">
-      <nav class="nav-inner" aria-label="Main">
-        <a href="#top" class="brand" aria-label="Abhin Krishna — back to top">
-          <svg class="i" aria-hidden="true"><use href="#i-logo"/></svg>
-          Abhin Krishna
-        </a>
-
-        <div class="nav-links">
-          <span class="nav-indicator" aria-hidden="true"></span>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#projects" class="nav-link">Work</a>
-          <a href="#experience" class="nav-link">Experience</a>
-          <a href="#publications" class="nav-link">Research</a>
-          <a href="#honors" class="nav-link">Honors</a>
-          <a href="#contact" class="nav-link">Contact</a>
-        </div>
-
-        <div class="nav-actions">
-          <a href="https://blog.abhinkrishna.com" target="_blank" rel="noopener" class="btn btn-sm nav-blog">
-            <svg class="i i-fill i-blog" aria-hidden="true"><use href="#i-blog"/></svg>
-            Blog
-          </a>
-          <button type="button" class="icon-btn theme-toggle" aria-label="Switch colour theme">
-            <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-            <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-          </button>
-          <button type="button" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-            <svg class="i i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
-            <svg class="i i-close" aria-hidden="true"><use href="#i-close"/></svg>
-          </button>
-        </div>
+  <header>
+    <div class="container bar">
+      <a href="#top" class="brand" aria-label="Abhin Krishna, home">
+        <svg viewBox="0 0 64 36" width="55" height="32" aria-hidden="true"><path fill="currentColor" d="M0 33 18 3h7l10 30h-8l-2-7H13l4-6h6l-3-9L8 33zm32-30h7v13L52 3h10L46 18l16 15H51L39 21v12h-2l-5-15z"/></svg>
+      </a>
+      <nav id="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a class="mobile-link" href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Research</a>
+        <a class="mobile-link" href="#honors">Honors</a>
+        <a href="#contact">Contact</a>
+        <a href="https://blog.abhinkrishna.com" target="_blank" rel="noopener">Blog <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
       </nav>
+      <div class="nav-actions">
+        <button id="theme" class="icon-btn" aria-label="Switch to light theme"><svg class="i"><use href="#i-sun"/></svg></button>
+        <a href="assets/abhin-krishna-resume.pdf" class="btn resume" download>Resume <svg class="i" aria-hidden="true"><use href="#i-download"/></svg></a>
+        <button class="icon-btn" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="i"><use href="#i-menu"/></svg></button>
+      </div>
     </div>
+    <div class="progress"></div>
   </header>
-
-  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-    <a href="#about"><span>01</span>About</a>
-    <a href="#projects"><span>02</span>Work</a>
-    <a href="#experience"><span>03</span>Experience</a>
-    <a href="#publications"><span>04</span>Research</a>
-    <a href="#honors"><span>05</span>Honors</a>
-    <a href="#contact"><span>06</span>Contact</a>
-    <a href="https://blog.abhinkrishna.com" target="_blank" rel="noopener" class="btn">
-      <svg class="i i-fill i-blog" aria-hidden="true"><use href="#i-blog"/></svg>
-      Read the blog
-    </a>
-  </div>
-
   <main id="main">
-
-    <!-- ============================== Hero ============================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-top" data-reveal>
-            <div class="avatar">
-              <img src="profile.jpg" alt="Portrait of Abhin Krishna" width="64" height="64" fetchpriority="high" decoding="async">
-            </div>
-            <p class="badge">Researcher &middot; Developer &middot; Engineer</p>
-          </div>
-
-          <h1 class="hero-title" id="hero-title" data-split>Abhin Krishna</h1>
-
-          <p class="hero-tagline" data-reveal style="--i: 6">
-            Exploring the intersection of <span class="grad-text">human and artificial intelligence</span>
-          </p>
-
-          <div class="eeg" aria-hidden="true" data-reveal style="--i: 7">
-            <svg viewBox="0 0 2400 56" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="eeg-grad" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" style="stop-color: var(--teal)"/>
-                  <stop offset="0.5" style="stop-color: var(--violet)"/>
-                  <stop offset="1" style="stop-color: var(--teal)"/>
-                </linearGradient>
-              </defs>
-              <path class="eeg-path" d="M0 28H2400"/>
-            </svg>
-            <span class="eeg-label">EEG · Cz · 256 Hz</span>
-          </div>
-
-          <dl class="stats" data-reveal style="--i: 8">
-            <div class="stat">
-              <dt class="sr-only">Users of my open-source tools</dt>
-              <dd><span class="stat-num" data-count="16500" data-suffix="+">16,500+</span><span class="stat-label">people use my open-source tools</span></dd>
-            </div>
-            <div class="stat">
-              <dt class="sr-only">GitHub stars</dt>
-              <dd><span class="stat-num" data-count="250" data-suffix="+">250+</span><span class="stat-label">GitHub stars on one repo</span></dd>
-            </div>
-            <div class="stat">
-              <dt class="sr-only">IEEE HART HardwAIre Challenge</dt>
-              <dd><span class="stat-num" data-count="50" data-from="1000" data-prefix="Top ">Top 50</span><span class="stat-label">IEEE HART HardwAIre, globally</span></dd>
-            </div>
-          </dl>
-
-          <div class="hero-cta" data-reveal style="--i: 9">
-            <a href="#projects" class="btn btn-primary">
-              View Work
-              <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            </a>
-            <a href="assets/abhin-krishna-resume.pdf" download class="btn">
-              <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
-              Download Resume
-            </a>
-            <a href="#contact" class="btn">
-              <svg class="i" aria-hidden="true"><use href="#i-send"/></svg>
-              Get in Touch
-            </a>
+    <section id="top" class="hero container" aria-labelledby="hero-title">
+      <div class="intro">
+        <p class="role"><svg viewBox="0 0 52 24" aria-hidden="true"><path d="M0 12H9L12 8 15 16 20 2 25 22 29 9 33 15 36 12H52"/></svg>Researcher <b>·</b> Developer <b>·</b> Engineer</p>
+        <h1 id="hero-title">Abhin <br>Krishna<span aria-hidden="true">.</span></h1>
+        <p class="tagline">I build brain–computer interfaces, decode biosignals and run AI on tiny hardware.</p>
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">View projects <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+      </div>
+      <div class="visual" role="group" aria-label="Interactive brain">
+        <div class="stage">
+          <canvas id="brain" aria-label="3D brain made of binary digits. Drag to rotate or use the arrow keys." tabindex="0"></canvas>
+          <noscript><img src="assets/brain.svg" alt="Binary brain"></noscript>
+        </div>
+        <div class="controls" aria-label="Brain visualization">
+          <button id="play" class="icon-btn" aria-label="Pause animation"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+          <div class="modes" role="group" aria-label="Display mode">
+            <button aria-pressed="true" data-mode="0">Binary</button>
+            <button aria-pressed="false" data-mode="1">Points</button>
+            <button aria-pressed="false" data-mode="2">Signal</button>
           </div>
         </div>
       </div>
-      <span class="scroll-cue" aria-hidden="true"></span>
+      <div class="hero-bottom">
+        <div class="networks">
+          <a href="https://github.com/dearabhin" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
+          <a href="https://linkedin.com/in/abhin-krishna" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
+          <a href="https://x.com/abhinkrishna_" aria-label="X"><svg class="i i-fill"><use href="#i-x"/></svg></a>
+          <a href="#contact" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+        </div>
+        <a class="scroll" href="#about"><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg>Scroll to explore</a>
+        <span class="local"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Kochi, IN <time id="clock"></time></span>
+      </div>
     </section>
-
-    <!-- ============================== About ============================== -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
         <div class="sec-head" data-reveal>
           <p class="eyebrow">01 — About</p>
-          <h2 class="sec-title" id="about-title">Where brains meet machines</h2>
+          <h2 class="sec-title" id="about-title">Where brains meet machines.</h2>
         </div>
 
+        <dl class="stats" data-reveal>
+          <div><dt>People using my open-source tools</dt><dd data-count="16500">16,500+</dd></div>
+          <div><dt>GitHub stars on one project</dt><dd data-count="250">250+</dd></div>
+          <div><dt>IEEE HART HardwAIre Challenge</dt><dd data-count="50">Top 50</dd></div>
+        </dl>
         <div class="about-grid">
           <div class="about-text" data-reveal>
+            <div class="portrait"><img src="profile.jpg" loading="lazy" width="66" height="66" alt="Abhin Krishna"><span>Abhin Krishna<small>Kochi, Kerala, India</small></span></div>
             <p>
-              I work where biological brains meet computational intelligence, from decoding neural and biosignals to training deep networks and running AI on tiny hardware. I also ship privacy-first, open-source software used by <strong>16,500+ people</strong>.
+              I work with electrical signals from the brain and heart. I also train neural networks and build devices that can run them on a microcontroller. My open-source privacy tools have reached <strong>16,500+ people</strong>.
             </p>
             <p>
               I'm an Electronics and Biomedical Engineering student at <strong>Govt. Model Engineering College, Kochi</strong>, with a Minor in AI. I like hardware prototyping, startup ideas, and building things people actually use.
@@ -466,14 +417,6 @@
       </div>
     </section>
 
-    <!-- ============================== Projects ==============================
-         TO ADD A PROJECT: copy one <article class="card project"> block below.
-           - data-group  → web | neuro | hardware | nlp (drives the filter chips)
-           - is-featured → optional class; the card spans two columns on desktop.
-                           Keep each group's cells a multiple of 3 so rows stay full
-                           (featured = 2 cells, normal = 1).
-           - Add the project to the ItemList in the JSON-LD and to llms.txt too.
-    ======================================================================= -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="sec-head" data-reveal>
@@ -491,22 +434,34 @@
         </div>
 
         <div class="projects-grid">
-          <!-- Web & Privacy -->
-          <article class="card project" data-group="web" data-reveal>
-            <div class="project-meta"><span class="project-cat">Real-time P2P Chat</span></div>
-            <h3>Gomalle</h3>
-            <p>A real-time anonymous text and video chat for college students. After two users are matched, messages and video go directly between their browsers over WebRTC, so conversations never touch the server. The matchmaking backend runs on Cloudflare Workers and Durable Objects, with anti-spam, IP blocking and device-level bans built in.</p>
+
+          <details name="project" data-group="neuro" class="project" data-reveal open>
+            <summary><span class="project-name">EEG Motor Imagery Classifier</span><span class="project-meta"><span class="project-cat">Deep Learning &amp; BCI</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
+            <p>An end-to-end pipeline that classifies 4-class motor imagery (hand and foot movement intents) using EEGNet, with ICA-based artifact removal in MNE-Python to establish strong BCI baselines.</p>
             <div class="project-foot">
-              <ul class="tag-list"><li>#React</li><li>#WebRTC</li><li>#CloudflareWorkers</li><li>#WebSockets</li></ul>
+              <ul class="tag-list"><li>#TensorFlow</li><li>#MNE-Python</li><li>#EEG</li></ul>
               <div class="project-links">
-                <a href="https://gomalle.lol" target="_blank" rel="noopener" class="link-arrow">Live Demo <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a href="https://github.com/dearabhin/Decoding-Handwriting-From-EEG" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
               </div>
             </div>
-          </article>
-
-          <article class="card project is-featured" data-group="web" data-reveal style="--i: 1">
-            <div class="project-meta"><span class="project-cat">Image &amp; Video Utility</span><span class="project-status">250+ ★ · 16,500+ users</span></div>
-            <h3>Gemini Watermark Remover</h3>
+          </div>
+          </details>
+          <details name="project" data-group="hardware" class="project" data-reveal>
+            <summary><span class="project-name">ThermaSense</span><span class="project-meta"><span class="project-cat">IEEE HART HardwAIre 2026</span><span class="project-status">Phase 2 · Top 50</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
+            <p>A dual-prediction wireless temperature sensor node built on the XIAO nRF52840 with LoRa. The node and receiver run the same on-device model, so the node only transmits when a reading diverges from the prediction, which also works as an early hotspot alarm. It was selected for Phase 2 as one of 50 teams globally.</p>
+            <div class="project-foot">
+              <ul class="tag-list"><li>#nRF52840</li><li>#LoRa</li><li>#TinyML</li><li>#Arduino</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/dearabhin/thermasense" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </div>
+          </details>
+          <details name="project" data-group="web" class="project" data-reveal>
+            <summary><span class="project-name">Gemini Watermark Remover</span><span class="project-meta"><span class="project-cat">Image &amp; Video Utility</span><span class="project-status">250+ ★ · 16,500+ users</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
             <p>A fully client-side, open-source tool that removes the visible Gemini watermark from AI images and Veo videos. It uses a mathematically exact Reverse Alpha Blending algorithm to restore the original pixels with zero quality loss. It has 250+ GitHub stars and 16,500+ users.</p>
             <div class="project-foot">
               <ul class="tag-list"><li>#Vue3</li><li>#Vite</li><li>#TailwindCSS</li></ul>
@@ -515,82 +470,32 @@
                 <a href="https://github.com/dearabhin/gemini-watermark-remover" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
               </div>
             </div>
-          </article>
-
-          <article class="card project" data-group="web" data-reveal>
-            <div class="project-meta"><span class="project-cat">Privacy Tool</span></div>
-            <h3>Metadata Cleaner</h3>
-            <p>A privacy-first app for inspecting, editing and removing metadata from images, video, audio, documents and archives. It runs ExifTool compiled to WebAssembly inside a Web Worker, so files never leave your device. It has no uploads and no tracking, and it works offline as a PWA.</p>
-            <div class="project-foot">
-              <ul class="tag-list"><li>#Vue3</li><li>#TypeScript</li><li>#WebAssembly</li><li>#PWA</li></ul>
-              <div class="project-links">
-                <a href="https://abhinkrishna.com/metadata-cleaner/" target="_blank" rel="noopener" class="link-arrow">Live Demo <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card project" data-group="web" data-reveal style="--i: 1">
-            <div class="project-meta"><span class="project-cat">AI Forensics</span></div>
-            <h3>Reverse SynthID: AI Watermark Forensics Lab</h3>
-            <p>A forensic tool that looks for traces of Google's invisible SynthID watermark in AI-generated images. It extracts high-frequency noise using wavelets, amplifies the residual, and checks the FFT spectrum against known carrier frequencies. There's a Flask version and an in-browser OpenCV.js version.</p>
-            <div class="project-foot">
-              <ul class="tag-list"><li>#Python</li><li>#Flask</li><li>#FFT</li><li>#OpenCVjs</li></ul>
-              <div class="project-links">
-                <a href="https://github.com/dearabhin/reverse-synthid" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card project" data-group="web" data-reveal style="--i: 2">
-            <div class="project-meta"><span class="project-cat">Mesh Networking</span></div>
-            <h3>BitChat-CLI</h3>
-            <p>A Python command-line client for bitchat, a decentralized peer-to-peer messenger that works over Bluetooth mesh networks with no internet. It's built to interoperate with the original Swift app's protocol.</p>
-            <div class="project-foot">
-              <ul class="tag-list"><li>#Python</li><li>#BluetoothLE</li><li>#P2P</li></ul>
-              <div class="project-links">
-                <a href="https://github.com/dearabhin/bitchat-cli" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Neurotech & Biosignals -->
-          <article class="card project" data-group="neuro" data-reveal>
-            <div class="project-meta"><span class="project-cat">Deep Learning &amp; BCI</span></div>
-            <h3>EEG Motor Imagery Classifier</h3>
-            <p>An end-to-end pipeline that classifies 4-class motor imagery (hand and foot movement intents) using EEGNet, with ICA-based artifact removal in MNE-Python to establish strong BCI baselines.</p>
-            <div class="project-foot">
-              <ul class="tag-list"><li>#TensorFlow</li><li>#MNE-Python</li><li>#EEG</li></ul>
-              <div class="project-links">
-                <a href="https://github.com/dearabhin/Decoding-Handwriting-From-EEG" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="card project is-featured" data-group="neuro" data-reveal style="--i: 1">
-            <div class="project-meta"><span class="project-cat">Biomedical Signal Processing</span><span class="project-status">F1 0.927</span></div>
-            <h3>Non-Invasive Fetal ECG Extraction</h3>
+          </div>
+          </details>
+          <details name="project" data-group="neuro" class="project" data-reveal>
+            <summary><span class="project-name">Non-Invasive Fetal ECG Extraction</span><span class="project-meta"><span class="project-cat">Biomedical Signal Processing</span><span class="project-status">F1 0.927</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
             <p>A comparison of classical methods for separating fetal ECG from maternal abdominal recordings on PhysioNet ADFECGDB. Template Subtraction reached an F1 score of 0.927, ahead of RLS, FastICA and LMS. It's being extended with a dilated residual 1D CNN that treats extraction as a segmentation problem.</p>
             <div class="project-foot">
               <ul class="tag-list"><li>#SignalProcessing</li><li>#PyTorch</li><li>#PhysioNet</li></ul>
             </div>
-          </article>
-
-          <!-- Hardware & Edge AI -->
-          <article class="card project is-featured" data-group="hardware" data-reveal>
-            <div class="project-meta"><span class="project-cat">IEEE HART HardwAIre 2026</span><span class="project-status">Phase 2 · Top 50</span></div>
-            <h3>ThermaSense</h3>
-            <p>A dual-prediction wireless temperature sensor node built on the XIAO nRF52840 with LoRa. The node and receiver run the same on-device model, so the node only transmits when a reading diverges from the prediction, which also works as an early hotspot alarm. It was selected for Phase 2 as one of 50 teams globally.</p>
+          </div>
+          </details>
+          <details name="project" data-group="web" class="project" data-reveal>
+            <summary><span class="project-name">Gomalle</span><span class="project-meta"><span class="project-cat">Real-time P2P Chat</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
+            <p>A real-time anonymous text and video chat for college students. After two users are matched, messages and video go directly between their browsers over WebRTC, so conversations never touch the server. The matchmaking backend runs on Cloudflare Workers and Durable Objects, with anti-spam, IP blocking and device-level bans built in.</p>
             <div class="project-foot">
-              <ul class="tag-list"><li>#nRF52840</li><li>#LoRa</li><li>#TinyML</li><li>#Arduino</li></ul>
+              <ul class="tag-list"><li>#React</li><li>#WebRTC</li><li>#CloudflareWorkers</li><li>#WebSockets</li></ul>
               <div class="project-links">
-                <a href="https://github.com/dearabhin/thermasense" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a href="https://gomalle.lol" target="_blank" rel="noopener" class="link-arrow">Live Demo <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
               </div>
             </div>
-          </article>
-
-          <article class="card project" data-group="hardware" data-reveal style="--i: 1">
-            <div class="project-meta"><span class="project-cat">Edge AI &amp; Hardware</span></div>
-            <h3>TinyML Object Detection</h3>
+          </div>
+          </details>
+          <details name="project" data-group="hardware" class="project" data-reveal>
+            <summary><span class="project-name">TinyML Object Detection</span><span class="project-meta"><span class="project-cat">Edge AI &amp; Hardware</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
             <p>A real-time vision system on an ESP32-S3 Sense board using a quantized MobileNetV2 with the FOMO algorithm. It runs at 7 FPS with 143 ms latency for industrial parts sorting.</p>
             <div class="project-foot">
               <ul class="tag-list"><li>#C++</li><li>#ESP32S3</li><li>#EdgeImpulse</li></ul>
@@ -598,21 +503,44 @@
                 <a href="https://github.com/dearabhin/TinyML-Object-Detector" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
               </div>
             </div>
-          </article>
-
-          <!-- Language & NLP -->
-          <article class="card project is-featured" data-group="nlp" data-reveal>
-            <div class="project-meta"><span class="project-cat">Foundation Model</span><span class="project-status">In progress</span></div>
-            <h3>MalayaLLM</h3>
+          </div>
+          </details>
+          <details name="project" data-group="web" class="project" data-reveal>
+            <summary><span class="project-name">Metadata Cleaner</span><span class="project-meta"><span class="project-cat">Privacy Tool</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
+            <p>A privacy-first app for inspecting, editing and removing metadata from images, video, audio, documents and archives. It runs ExifTool compiled to WebAssembly inside a Web Worker, so files never leave your device. It has no uploads and no tracking, and it works offline as a PWA.</p>
+            <div class="project-foot">
+              <ul class="tag-list"><li>#Vue3</li><li>#TypeScript</li><li>#WebAssembly</li><li>#PWA</li></ul>
+              <div class="project-links">
+                <a href="https://abhinkrishna.com/metadata-cleaner/" target="_blank" rel="noopener" class="link-arrow">Live Demo <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </div>
+          </details>
+          <details name="project" data-group="nlp" class="project" data-reveal>
+            <summary><span class="project-name">MalayaLLM</span><span class="project-meta"><span class="project-cat">Foundation Model</span><span class="project-status">In progress</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
             <p>A foundational language model trained from scratch on pure Malayalam script. So far it has a corpus quality-control module, a data schema and a full training pipeline plan.</p>
             <div class="project-foot">
               <ul class="tag-list"><li>#NLP</li><li>#LLM</li><li>#Malayalam</li></ul>
             </div>
-          </article>
-
-          <article class="card project" data-group="nlp" data-reveal style="--i: 1">
-            <div class="project-meta"><span class="project-cat">Open-source NLP</span></div>
-            <h3>LipiPala AI</h3>
+          </div>
+          </details>
+          <details name="project" data-group="web" class="project" data-reveal>
+            <summary><span class="project-name">Reverse SynthID</span><span class="project-meta"><span class="project-cat">AI Forensics</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
+            <p>A forensic tool that looks for traces of Google's invisible SynthID watermark in AI-generated images. It extracts high-frequency noise using wavelets, amplifies the residual, and checks the FFT spectrum against known carrier frequencies. There's a Flask version and an in-browser OpenCV.js version.</p>
+            <div class="project-foot">
+              <ul class="tag-list"><li>#Python</li><li>#Flask</li><li>#FFT</li><li>#OpenCVjs</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/dearabhin/reverse-synthid" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </div>
+          </details>
+          <details name="project" data-group="nlp" class="project" data-reveal>
+            <summary><span class="project-name">LipiPala AI</span><span class="project-meta"><span class="project-cat">Open-source NLP</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
             <p>A contribution to an open-source effort to preserve endangered Indian languages using NLP, speech recognition and LLMs.</p>
             <div class="project-foot">
               <ul class="tag-list"><li>#Python</li><li>#NLP</li><li>#Transformers</li></ul>
@@ -620,7 +548,20 @@
                 <a href="https://github.com/dearabhin/LipiPala" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
               </div>
             </div>
-          </article>
+          </div>
+          </details>
+          <details name="project" data-group="web" class="project" data-reveal>
+            <summary><span class="project-name">BitChat-CLI</span><span class="project-meta"><span class="project-cat">Mesh Networking</span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="project-detail">
+            <p>A Python command-line client for bitchat, a decentralized peer-to-peer messenger that works over Bluetooth mesh networks with no internet. It's built to interoperate with the original Swift app's protocol.</p>
+            <div class="project-foot">
+              <ul class="tag-list"><li>#Python</li><li>#BluetoothLE</li><li>#P2P</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/dearabhin/bitchat-cli" target="_blank" rel="noopener" class="link-arrow">GitHub <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -725,6 +666,7 @@
 
         <article class="card paper" data-reveal>
           <div>
+            <canvas class="trace" aria-hidden="true"></canvas>
             <div class="paper-meta">
               <span class="chip chip-accent">Preprint</span>
               <time datetime="2026-03-30">Mar 30, 2026</time>
@@ -732,7 +674,7 @@
             <h3>A Comparative Study of Hodgkin-Huxley and Izhikevich Models for High-Fidelity Neural Spike Prediction</h3>
             <p class="paper-authors">Abhin Krishna · Computational Neuroscience · Neural Modelling</p>
             <p class="paper-abstract">
-              A rigorous comparative analysis of two foundational computational neuroscience models: the biophysically detailed Hodgkin-Huxley model and the computationally efficient Izhikevich model, evaluated for their accuracy in predicting high-fidelity neural spike trains across varied stimulation conditions.
+              I compared how accurately the Hodgkin-Huxley and Izhikevich models predict the timing of neural spikes under different stimulation conditions.
             </p>
             <ul class="tag-list"><li>#ComputationalNeuroscience</li><li>#Hodgkin-Huxley</li><li>#Izhikevich</li><li>#NeuralSpike</li></ul>
           </div>
@@ -831,53 +773,11 @@
     </section>
   </main>
 
-  <!-- ============================== Footer ============================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-about">
-          <a href="#top" class="brand">
-            <svg class="i" aria-hidden="true"><use href="#i-logo"/></svg>
-            Abhin Krishna
-          </a>
-          <p>Researcher, developer &amp; engineer working in brain-computer interfaces, biosignals and Edge AI. Exploring neural decoding and computational neuroscience.</p>
-        </div>
 
-        <nav class="footer-col" aria-label="Footer">
-          <h2>Navigate</h2>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Work</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#publications">Research</a></li>
-            <li><a href="#honors">Honors</a></li>
-          </ul>
-        </nav>
-
-        <div class="footer-col">
-          <h2>Elsewhere</h2>
-          <ul>
-            <li><a href="https://blog.abhinkrishna.com" target="_blank" rel="noopener">Blog</a></li>
-            <li><a href="https://github.com/dearabhin" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://linkedin.com/in/abhin-krishna" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://x.com/abhinkrishna_" target="_blank" rel="noopener">X / Twitter</a></li>
-            <li><a href="https://youtube.com/@dearabhin" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="assets/abhin-krishna-resume.pdf" download>Resume (PDF)</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Abhin Krishna. All rights reserved.</span>
-        <a href="#top" class="link-arrow">Back to top <svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
-      </div>
-    </div>
+  <footer class="container">
+    <span>© 2026 Abhin Krishna</span>
+    <a href="https://blog.abhinkrishna.com">Blog</a>
+    <a href="#top">Back to top <svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
   </footer>
-
-  <div class="toast" role="status" aria-live="polite">
-    <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
-    <span class="toast-text">Email copied</span>
-  </div>
 </body>
 </html>
